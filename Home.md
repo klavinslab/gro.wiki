@@ -1,4 +1,4 @@
 gro Documentation
 ---
 
-[asd](getting started)
+[Getting Started](getting started)

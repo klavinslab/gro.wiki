@@ -439,45 +439,44 @@ produce enough mRNA each minute. With dt = 0.01 the guard gets called
 comes up true about 69.4 percent of the time. An even smaller dt will
 do an even better job.</p>
 
-<p>Another thing to notice that on lines 22-23 we set the way that the
+Another thing to notice that on lines 22-23 we set the way that the
 green channel of cells are rendered. By running the simulation a
 couple of times, we see that we get about 900 gfp molecules per fL. To
 see the variation better, line 22 maps 1000 gfp / fL and above to the
 maximum intensity in the green channel, and maps 800 gfp / fL and
 below to the minimum. This is akin to tweaking the gamma value on your
-microscope software.</p>
+microscope software.
 
 ### Notes
 
-<p><sup>1</sup>
+<sup>1</sup>
 <a href="http://bionumbers.hms.harvard.edu/bionumber.aspx?s=y&id=100060&ver=22&hlid=55609">
 Bremer, H., Dennis, P. P. (1996) 
 </a>
- </p>
 
-<p><sup>2</sup>
+
+<sup>2</sup>
 <a href="http://bionumbers.hms.harvard.edu/bionumber.aspx?s=y&id=104324&ver=9&hlid=55608">
 Bernstein JA, Lin PH, Cohen SN, Lin-Chao S. (2004)
 </a>
- </p>
 
-<p><sup>3</sup>
+
+<sup>3</sup>
 <a href="http://bionumbers.hms.harvard.edu/bionumber.aspx?s=y&id=104870&ver=4&hlid=55616">
 Solomovici J, Lesnik T, Reiss C. (1997)
 </a>
- </p>
 
 
 ## Signals
 
-<p> When you declare a signal, you specify its diffusion rate and its
+When you declare a signal, you specify its diffusion rate and its
 degradation rate. Then gro sets up a finite element model of the
 environment with a (hard coded for now) 160x160 grid with each element
 of the grid 5 pixels = 0.5 &mu;m wide. At each time step, gro
 numerically integrates the rate of change of concentration of the
 signal molecule in each grid point. For now, the units are not
 well-defined -- although you can associate units with numbers you
-choose.</p>
+choose.
 
 ### A Concentration bandpass filter
 
@@ -516,16 +515,16 @@ program main() := {
 };
 </pre>
 
-<p>In line 5, we declare a new signal with diffusion rate 1 and
+In line 5, we declare a new signal with diffusion rate 1 and
 degradation rate 0.01. The return value of the signal function is an
 integer that you should use when referring to the same signal
 later. You can declare as many signals as you want to. In line 7, we
 declare a function that returns true if its argument is between 0.1
 and 0.6 -- this is the band of concentration we want. In the program
 on line 13, we produce rfp if get_signal(ahl) returns a concentration
-in the band that we defined.</p>
+in the band that we defined.
 
-<p> This program also introduces another feature of gro, which is the
+This program also introduces another feature of gro, which is the
 <tt>main</tt> program. If you define a program called main, gro will
 call it once every time it updates. This can be very useful for
 controlling the simulation (starting, stopping, saving or analyzing
@@ -533,21 +532,10 @@ data, etc). In this case, we use the main program to hold the value of
 the signal at 10 (concentration units). If we call set_signal just
 once, the signal concentration there would quickly decrease due to
 diffusion and degradation. 
-</p>
 
-<p></p>
+### The wave
 
-<h4>The wave</h4>
-
-<table class="smallfig" align="right"> <tr><td><img src="wave.jpg"
-width=180px></td></tr> <tr><td class="caption">Bacterial cells doing
-the wave.</td></tr> </table> <p>Here is a fun system. The goal is to
-build a system in which bacteria behave like fans doing the wave at a
-ball game. A leader cell periodically emits a signal. Follower cells
-wait for a signal and then emit a signal of their own, making a wave
-of activity travel across the microcolony.</p>
-
-<p>To get this to work, we define an oscillator in the leader
+We define an oscillator in the leader
 program. It basically consists of a timer that increments each time
 through the program. When it reaches a pre-set limit, it emits a bunch
 of signal, and then resets the counter. Next, we define the follower
@@ -556,7 +544,7 @@ level to go above some threshold. When it does, the cells emit a
 signal, and go into mode 1, where they sit in a refractory mode for a
 while. If they didn't have this second mode, they would respond to
 their own pulse, which would make a poor wave. The program final looks like
-this:</p>
+this:
 
 <pre>
 include gro
@@ -610,14 +598,10 @@ each time.</p>
 
 ### Notes
 
-<p><sup>1</sup> Basu et al. made something like this, but at the macro
+<sup>1</sup> Basu et al. made something like this, but at the macro
 level with lawns of bacteria: <a
 href="http://www.nature.com/nature/journal/v434/n7037/abs/nature03461.html">Basu</a>,
-2005.</p>
-
-]]>
-</content>
-   </subsection>
+2005.
 
 ## Evolution
 

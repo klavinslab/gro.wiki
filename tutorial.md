@@ -90,10 +90,9 @@ save a snapshot of the simulation periodically and then play the
 snapshots back, only then would you at least see a consistent real time
 step.</p>
 
-<p></p>
-<h4>Controlling growth rate and division volume</h4>
+### Controlling growth rate and division volume
 
-<p>If you don't like the default parameters, you can redefine them. Here is
+If you don't like the default parameters, you can redefine them. Here is
 a variation on the program above that makes lots of little cells with
 a greater variation of division size.
 
@@ -255,22 +254,17 @@ used to convert them to strings.
   initialized somewhere else. This is one way gro deals with
   parallelism -- by using shared variables. </p>
 
-<p>Try selecting the first cell and then running the
-  program. You should see the number of GFP molecules in the cell
-  printed in the window.
-</p>
+Try selecting the first cell and then running the
+program. You should see the number of GFP molecules in the cell
+printed in the window.
 
-<p></p>
+### Production, dilution and degradation
 
-<h4>Production, dilution and degradation</h4>
-
-<p></p>
-
-<p>Now let's add protein production and aim for 100 gfp molecules per
+Now let's add protein production and aim for 100 gfp molecules per
   cell at steady state. The cells are dividing every 20 minutes. Since
   the growth rate is 0.0345674 / min, producing protein at 100 times
   that amount should do it, assuming that the GFP doesn't degrade too
-  fast (below we set it to 0.001). The gro code is as follows:</p>
+  fast (below we set it to 0.001). The gro code is as follows:
 
 <pre>
 program make_gfp ( k1, k2, m ) := {
@@ -675,20 +669,13 @@ daughter would both possibly have mutated after division. So one might want to s
 
 <p><sup>1</sup><a href="http://www.nature.com/nature/journal/v436/n7050/abs/nature03842.html">Dekel, E. and Alon, U.</a>, 2005.</p>
 
-]]>
-</content>
-   </subsection>
+## Global Control
 
-   <subsection>
-     <title>Global Control</title>
-<content>
-<![CDATA[
-
-<p>Suppose your cells are programmed to respond to a small molecule
+Suppose your cells are programmed to respond to a small molecule
 inducer, such as IPTG or Arabinose. In many flow chambers you can
 control the concentration of inducers by switching media sources. You
 can simulate this in grow using global variables and a main program as
-follows.</p>
+follows.
 
 <pre>
 include gro

@@ -52,46 +52,42 @@ simulating.
 
 Here is what is happening under the hood:
 
-<p><ul>
-
-<li>A cell is assumed to be 1 &mu;m in diameter and, initially, 
+* A cell is assumed to be 1 &mu;m in diameter and, initially, 
 2 &mu;m long<sup>2</sup>, so that it its volume is V = 1.57 fL (that's
-femtoliters). </li>
+femtoliters). 
 
-<li>The cell grows so that by default it doubles in size, to 3.14 fL,
+* The cell grows so that by default it doubles in size, to 3.14 fL,
 in 20 minutes. Using dV/dt = k V and solving for k gives the default
 rate of 0.034 fL / min. In the simulation, the volume is updated at
 each step according to V' = V + &#948 k V where &#948 is approximately
 dt. (To model random fluctuations in the rate of growth, the actual update chooses &#948 randomly
-from a gamma distribution with mean dt.)</li>
+from a gamma distribution with mean dt.)
 
-<li>The cell grows until it is approximately doubled in volume, at
+* The cell grows until it is approximately doubled in volume, at
 which point it divides. By default, the volume at which the cell
 divides is a random variable with mean 3.14 fL and variance 0.005
-fL<sup>2</sup>.</li>
+fL<sup>2</sup>.
 
-<li>When the cell divides, it produces two cells of approximately the
+* When the cell divides, it produces two cells of approximately the
 same size, but with a bit of randomness. One cell might get 51% or the
 old volume, the other 49%.</li>
 
-<li>One of the cells is chosen arbitrarily to be the parent and the
+* One of the cells is chosen arbitrarily to be the parent and the
 other the daughter. The program running on the parent is copied and
 the copy is associated with the daughter cell. The values of the
 variables in each program are adjusted as well -- exactly how is
-described later.</li>
+described later.
 
-</ul></p>
-
-<p>Note: The simulation does not proceed in real time, or even with a
+Note: The simulation does not proceed in real time, or even with a
 consistent real time step. Because the number of cells increases
 exponentially, gro has to do exponentially more work as simulated time
 goes by, and so the simulation gets slower and slower. If you were to
 save a snapshot of the simulation periodically and then play the
 snapshots back, only then would you at least see a consistent real time
-step.</p>
+step.
 
-### Controlling growth rate and division volume
-
+### Controlling growth rate and division volume 
+ 
 If you don't like the default parameters, you can redefine them. Here is
 a variation on the program above that makes lots of little cells with
 a greater variation of division size.

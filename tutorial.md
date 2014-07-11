@@ -480,40 +480,38 @@ choose.
 
 ### A Concentration bandpass filter
 
-<p>As an example, the code below shows how to make something like a
+As an example, the code below shows how to make something like a
 concentration bandpass filter<sup>1</sup>. This example is in
-examples/bandpass.gro with a few more bells and whistles.</p>
+examples/bandpass.gro with a few more bells and whistles.
 
-<pre>
-include gro
-
-set ( "dt", 0.1 );
-
-ahl := signal ( 1, 0.01 ); // args = diffusion rate and degradation rate
-
-fun f a . 0.1 < a & a < 0.6;
-
-program sensor() := {
-
-  rfp := 0.0;
-
-  f ( get_signal ( ahl ) ) : { rfp := rfp + 1 };
-  rate ( 0.01 * rfp ) : { rfp := rfp - 1 }
-
-};
-
-set ( "rfp_saturation_max", 50 );
-set ( "rfp_saturation_min", 0 );
-
-ecoli ( [ x:= 0, y:= 0 ], program sensor() );
-
-program main() := {
-
-  // hold the concentration at (x,y)=(0,0) at 10
-  true : { set_signal ( ahl, 0, 0, 10 ) }
-
-};
-</pre>
+    include gro
+    
+    set ( "dt", 0.1 );
+    
+    ahl := signal ( 1, 0.01 ); // args = diffusion rate and degradation rate
+    
+    fun f a . 0.1 < a & a < 0.6;
+    
+    program sensor() := {
+    
+      rfp := 0.0;
+    
+      f ( get_signal ( ahl ) ) : { rfp := rfp + 1 };
+      rate ( 0.01 * rfp ) : { rfp := rfp - 1 }
+    
+    };
+    
+    set ( "rfp_saturation_max", 50 );
+    set ( "rfp_saturation_min", 0 );
+    
+    ecoli ( [ x:= 0, y:= 0 ], program sensor() );
+    
+    program main() := {
+    
+      // hold the concentration at (x,y)=(0,0) at 10
+      true : { set_signal ( ahl, 0, 0, 10 ) }
+    
+    };
 
 In line 5, we declare a new signal with diffusion rate 1 and
 degradation rate 0.01. The return value of the signal function is an
@@ -747,6 +745,7 @@ example, suppose you want to run 50 simulations of growth, each 150
 simulated minutes long, and count the number of cells at the end of
 the each simulation (which will be random). You could do something
 like the following:
+
 <pre>
 include gro
 
@@ -786,11 +785,10 @@ program main() := {
 
 }
 </pre>
+
 This program shows the use of the <tt>reset()</tt> function, which
 erases all cells and resets time. Alse note the use of
 <tt>exit()</tt>, which completely exits gro. And finally, note how the
 global variable <tt>num_cells</tt> is shared among all the cells
 running <tt>p()</tt> and also with <tt>main</tt>. This is an easy way
-for you to gather information from the programs as they are running. </p>
-
-]]>
+for you to gather information from the programs as they are running.

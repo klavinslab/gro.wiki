@@ -97,7 +97,6 @@ step.</p>
 a variation on the program above that makes lots of little cells with
 a greater variation of division size.
 
-
     program p() := {
     
       set ( "ecoli_division_size_mean", 2.0 );     // fL
@@ -300,17 +299,6 @@ ecoli ( [ x := 0, y := 0 ], program make_gfp ( k1, 0.001, 0 ) );
   42.4 proteins / fL. The plot below shows that this is indeed the
   case, on average -- although there is quite a bit of noise.</p>
 
-<center>
-<table class="figure">
-<tr><td><img src="gfp_vs_time.jpg"></td></tr>
-<tr><td class="caption">Concentration of GFP version time. Color traces correspond to
-    the concentrations in individual cells. Note that the number of
-    such traces increases over time as the cells divide. The black
-    trace is the average. </td></tr>
-</table>
-
-</center>
-
 <p>
 By the way, to make the figure above, you can do something like
 the following. First, define an output function that writes data to standard
@@ -373,17 +361,7 @@ fprint ( fp, id, ", ", p.t, ", ", gfp / volume, "\n" )
 
 </p>
 
-]]>
-</content>
-
-
-
-</subsection>
-
-   <subsection>
-     <title>Dogma</title>
-<content>
-<![CDATA[
+## Dogma
 
 <p>Building on the previous example, we now introduce a bit more
   reality into the gene expression model by adding messenger RNA. We
@@ -469,9 +447,7 @@ maximum intensity in the green channel, and maps 800 gfp / fL and
 below to the minimum. This is akin to tweaking the gamma value on your
 microscope software.</p>
 
- <p></p>
-
-<h4>Notes</h4>
+### Notes
 
 <p><sup>1</sup>
 <a href="http://bionumbers.hms.harvard.edu/bionumber.aspx?s=y&id=100060&ver=22&hlid=55609">
@@ -491,24 +467,8 @@ Solomovici J, Lesnik T, Reiss C. (1997)
 </a>
  </p>
 
-]]>
-</content>
-   </subsection>
 
-   <subsection>
-     <title>Signals</title>
-<content>
-<![CDATA[
-
-<table class="smallfig" align="right"> <tr><td><img src="bandpass.jpg"
-width=180px></td></tr> <tr><td class="caption">Simulation output of
-concentration bandpass filter implemented in gro.</td></tr> </table>
-<p>To allow you to explore multi-cell behaviors, gro allows cells to
-send and receive signals via diffusing molecules, such as you might
-find with quorum sensing molecules. You can create new signal types,
-set the value of a signal at a specific location in the simulation,
-emit signal molecules from cells, and sense the concentration of a
-signal from within a cell. </p>
+## Signals
 
 <p> When you declare a signal, you specify its diffusion rate and its
 degradation rate. Then gro sets up a finite element model of the
@@ -519,9 +479,7 @@ signal molecule in each grid point. For now, the units are not
 well-defined -- although you can associate units with numbers you
 choose.</p>
 
-<p></p>
-
-<h4>A Concentration bandpass filter</h4>
+### A Concentration bandpass filter
 
 <p>As an example, the code below shows how to make something like a
 concentration bandpass filter<sup>1</sup>. This example is in
@@ -650,7 +608,7 @@ each time.</p>
 
 <p></p>
 
-<h4>Notes</h4>
+### Notes
 
 <p><sup>1</sup> Basu et al. made something like this, but at the macro
 level with lawns of bacteria: <a
@@ -661,24 +619,9 @@ href="http://www.nature.com/nature/journal/v434/n7037/abs/nature03461.html">Basu
 </content>
    </subsection>
 
-   <subsection>
-     <title>Evolution</title>
-<content>
-<![CDATA[
+## Evolution
 
-<table class="smallfig" align="right"> <tr><td><img src="evolve.jpg"
-width=250px></td></tr> <tr><td class="caption">Cells evolving in
-	chemostat mode. The cells grow in a chamber above a channel
-	in which media is flowing. Any cell that gets pushed into the
-	channel gets washed away.</td></tr> </table>
-<p>If you are interested in directed evolution and you have a model of
-  how your system will evolve, you can code it up in gro. As an
-  example, consider the experiment by Alon's group<sup>1</sup> in
-  which they computed (a) the benefit of producing a nutrient digesting
-  enzyme in terms of growth rate and (b) the cost of producing the
-  enzyme (i.e. it uses the cell's resources). </p>
-
-<p>To encode this in gro we need to be able to model mutation. To do
+<p>To encode evolution in gro we need to be able to model mutation. To do
   this, we use the <tt>daughter</tt> variable. This variable is true
   in the daughter cell only in the time step immediately after the
   cell has divided. At that point, we can take a parameter from the

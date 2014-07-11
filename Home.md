@@ -1,1 +1,4 @@
-Welcome to the gro wiki!
+gro Documentation
+---
+
+[asd](getting started)

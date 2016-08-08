@@ -404,7 +404,7 @@ whatever level of detail you like.
   3.69 minutes in one paper<sup>2</sup> we found. Solving for the
   rate gives beta_r.
 
--**Protein Production:** According to another paper<sup>2</sup> we found, it
+- **Protein Production:** According to another paper<sup>2</sup> we found, it
   takes about 80 seconds to translate lacZ, which is about four times
   as big as GFP. So, if it takes 20 seconds for GFP, that's 3 per
   minute per mRNA.

@@ -106,8 +106,8 @@ of programs that actually do something.
 
 To determine the division time of a cell, gro uses does
 approximately the following. When a minimum volume is reached, it
-starts counting to _n_, with a probability of _&lambda;dt_ of advancing
-the counter in each _dt_ minutes. The minimum volume, _n_, and _&lambda_;
+starts counting to _n_, with a probability of _λdt_ of advancing
+the counter in each _dt_ minutes. The minimum volume, _n_, and _λ_
 are chosen so that the mean and variance of the volume at division
 time match the desired parameters.
 
@@ -169,13 +169,13 @@ pretty slowly.
 
 ### Notes
 
-<sup>[1](footnote1)</sup>Because gro includes both stochastic low copy number
+<a name="footnote1"><sup>1</sup></a> Because gro includes both stochastic low copy number
 reactions and continuous diffusion of signals (in later examples), the
 simulation is unfortunately not done using the
 [SSA](http://pubs.acs.org/doi/abs/10.1021/j100540a008). Instead, the simulation is a vanilla Euler
 integration scheme with a time step of dt.
 
-<sup>[2](footnote2)</sup>This is on the large side for an _E. coli_, but [believable](http://bionumbers.hms.harvard.edu/bionumber.aspx?s=y&id=104113&ver=6&hlid=55301)
+<a name="footnote2"><sup>2</sup></a> This is on the large side for an _E. coli_, but [believable](http://bionumbers.hms.harvard.edu/bionumber.aspx?s=y&id=104113&ver=6&hlid=55301)
 accordining to bionumbers. 
 
 ## Molecules

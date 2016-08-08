@@ -24,22 +24,22 @@ Probably the simplest gro program is the following:
     
     ecoli ( [ x := 0, y := 0 ], program p() );
 
-This program is found in examples/growth.gro of the distribution. You
-can load it by choosing growth.gro from the Examples menu with the
+This program is found in `examples/growth.gro` of the distribution. You
+can load it by choosing `growth.gro` from the Examples menu with the
 right mouse button. You might also want to open the program with an
 editor of some kind of editor. The program works as follows.
 
 Line 1 includes the gro libary of functions (discussed later). For
 now, just put this at the top of all of your code.
 
-On line 3 we set the size of the time step, dt, for the
-simulation<sup>1</sup>. If you set dt very large, you will not get
-accurate simulations. If you set dt too small, you will have to wait a
+On line 3 we set the size of the time step, _dt_, for the
+simulation<a href="#footnote1"><sup>1</sup></a>. If you set _dt_ very large, you will not get
+accurate simulations. If you set _dt_ too small, you will have to wait a
 long time for your results. Try running gro with different values for
-dt.
+_dt_.
 
-Lines 5-9 declare a simple program p(). On line 11, the program
-is associated with a simulated <i>E. coli</i> cell initialized at the
+Lines 5-9 declare a simple program `p()`. On line 11, the program
+is associated with a simulated _E. coli_ cell initialized at the
 position (0,0) in the simulated environment. By default, gro defines
 10 pixels in the window to be 1 &mu;m.
 
@@ -52,30 +52,31 @@ simulating.
 
 Here is what is happening under the hood:
 
-* A cell is assumed to be 1 &mu;m in diameter and, initially, 
-2 &mu;m long<sup>2</sup>, so that it its volume is V = 1.57 fL (that's
-femtoliters). 
+- A cell is assumed to be 1 &mu;m in diameter and, initially, 
+2 &mu;m long<a href="#footnote2"><sup>2</sup></a>, so that it its
+volume is V = 1.57 fL (that's femtoliters). 
 
-* The cell grows so that by default it doubles in size, to 3.14 fL,
-in 20 minutes. Using dV/dt = k V and solving for k gives the default
+- The cell grows so that by default it doubles in size, to 3.14 fL,
+in 20 minutes. Using _dV/dt = k V_ and solving for k gives the default
 rate of 0.034 fL / min. In the simulation, the volume is updated at
-each step according to V' = V + &#948 k V where &#948 is approximately
-dt. (To model random fluctuations in the rate of growth, the actual update chooses &#948 randomly
-from a gamma distribution with mean dt.)
+each step according to V' = V + δ k V where δ is approximately
+_dt_ (to model random fluctuations in the rate of growth, the 
+actual update chooses δ randomly from a gamma distribution with
+mean _dt_).
 
-* The cell grows until it is approximately doubled in volume, at
+- The cell grows until it is approximately doubled in volume, at
 which point it divides. By default, the volume at which the cell
 divides is a random variable with mean 3.14 fL and variance 0.005
-fL<sup>2</sup>.
+fL<a href="#footnote2"><sup>2</sup></a>.
 
-* When the cell divides, it produces two cells of approximately the
+- When the cell divides, it produces two cells of approximately the
 same size, but with a bit of randomness. One cell might get 51% or the
-old volume, the other 49%.</li>
+old volume, the other 49%.
 
-* One of the cells is chosen arbitrarily to be the parent and the
+- One of the cells is chosen arbitrarily to be the parent and the
 other the daughter. The program running on the parent is copied and
 the copy is associated with the daughter cell. The values of the
-variables in each program are adjusted as well -- exactly how is
+variables in each program are adjusted as well - exactly how is
 described later.
 
 Note: The simulation does not proceed in real time, or even with a
@@ -105,8 +106,8 @@ of programs that actually do something.
 
 To determine the division time of a cell, gro uses does
 approximately the following. When a minimum volume is reached, it
-starts counting to n, with a probability of &lambda;dt of advancing
-the counter in each dt minutes. The minimum volume, n, and &lambda;
+starts counting to _n_, with a probability of _&lambda;dt_ of advancing
+the counter in each _dt_ minutes. The minimum volume, _n_, and _&lambda_;
 are chosen so that the mean and variance of the volume at division
 time match the desired parameters.
 
@@ -124,30 +125,30 @@ your own. Here is an example of a simple division model.
     };
 
 Line 3 sets the mean division volume to be so huge that it will never
-be reached by the simulator. Lines 5-6 describe a <i>guarded
-command</i>. The part before the colon is the guard. The part after is
+be reached by the simulator. Lines 5-6 describe a _guarded
+command_. The part before the colon is the guard. The part after is
 the command. It states: when the volume of the cell is greater than
-3.14 fL then there is probability of 1 dt that the cell will
+3.14 fL then there is probability of 1 _dt_ that the cell will
 divide in the next simulation iteration.
 
 Here is a more precise description:
 
-* The symbol <tt>rate</tt> is defined (in include/standard.gro) to be a
-function that takes an argument k and returns true if a uniformly
-generated random number is less than kdt, where dt is duration of a
+- The symbol `rate` is defined (in include/standard.gro) to be a
+function that takes an argument _k_ and returns true if a uniformly
+generated random number is less than _kdt_, where _dt_ is duration of a
 simulated timestep (0.05 minutes by default). This is the standard
 meaning of "rate" in stochastic chemical kinetics: an event occurs at
-rate k if the probability that it occurs in the next dt seconds is
-kdt.
+rate _k_ if the probability that it occurs in the next _dt_ seconds is
+_kdt_.
 
-* The symbol volume is a variable defined by gro and set to the
-current volume just before the program p() is called at each simulated
+- The symbol `volume` is a variable defined by gro and set to the
+current volume just before the program `p()` is called at each simulated
 time step. You can try to set it, but the next time gro runs through
-p(), volume will have been redefined to be the (possibily new) current
-volume of the cell. A few other variables are made availble in this
+`p()`, volume will have been redefined to be the (possibly new) current
+volume of the cell. A few other variables are made available in this
 way, and will be discussed later.
 
-* The function divide() tells gro to divide the cell and include the
+- The function `divide()` tells gro to divide the cell and include the
 randomness associated with division (see the next section).
 
 ### Chemostat Mode
@@ -161,21 +162,20 @@ chemostat arrangement shows up, reminiscent of the flow chamber used
 by the Hasty group with their quorum sensing circuits.
 
 You might also notice some jitter in the simulation. This is
-because we set dt to 0.1. That's fine for micro-colony growth where
-there are fewer constraints on movement. If you dial dt down to 0.01,
-then the chemostat mode will look a bit better -- although it will run
+because we set _dt_ to 0.1. That's fine for micro-colony growth where
+there are fewer constraints on movement. If you dial _dt_ down to 0.01,
+then the chemostat mode will look a bit better - although it will run
 pretty slowly.
 
 ### Notes
 
-<sup>1</sup> Because gro includes both stochastic low copy number
+<sup>[1](footnote1)</sup>Because gro includes both stochastic low copy number
 reactions and continuous diffusion of signals (in later examples), the
 simulation is unfortunately not done using the
-<a href="http://pubs.acs.org/doi/abs/10.1021/j100540a008">SSA</a>. Instead, the simulation is a vanilla Euler
+[SSA](http://pubs.acs.org/doi/abs/10.1021/j100540a008). Instead, the simulation is a vanilla Euler
 integration scheme with a time step of dt.
 
-<sup>2</sup>This is on the large side for an <i>E. coli</i>, but <a
-href="http://bionumbers.hms.harvard.edu/bionumber.aspx?s=y&id=104113&ver=6&hlid=55301">believable</a>
+<sup>[2](footnote2)</sup>This is on the large side for an _E. coli_, but [believable](http://bionumbers.hms.harvard.edu/bionumber.aspx?s=y&id=104113&ver=6&hlid=55301)
 accordining to bionumbers. 
 
 ## Molecules
@@ -192,63 +192,63 @@ will 0 or 1 copies of GFP in each cell.
 To model this in gro, we can use the following code, which can be
 found in examples/dilution:
 
-<pre>
-include gro
 
-set ( "dt", 0.1 );
+    include gro
 
-program dilute(m) := {
+    set ( "dt", 0.1 );
 
-  gfp := m;
+    program dilute(m) := {
 
-};
+        gfp := m;
 
-ecoli ( [ x := 0, y := 0 ], program dilute(1000) );
-</pre>
+    };
 
-<p>In line 5, the amount of gfp is initialized to m, which is an
-  argument to the program. In line 9, the program is called with 1000
-  for its argument.</p>
+    ecoli ( [ x := 0, y := 0 ], program dilute(1000) );
 
-<p>When this program is run, the cell starts out green. As it grows
+
+In line 5, the amount of GFP is initialized to _m_, which is an
+argument to the program. In line 9, the program is called with 1000
+for its argument.
+
+When this program is run, the cell starts out green. As it grows
 and divides, the amount of green per cell decreases exponentially
 until you can't see much green at all. This is because gro
-automatically distributes all numerical quantites in the cell between
-the parent and the daughter upon division.</p>
+automatically distributes all numerical quantities in the cell between
+the parent and the daughter upon division.
 
-<p>To see how much GFP is in each cell, you can do something like the
-  following.</p>
+To see how much GFP is in each cell, you can do something like the
+following:
 
-<pre>
-program report() := {
 
-  needs gfp;
+    program report() := {
 
-  selected : { message ( 1, tostring(id) <> ": " <> tostring (gfp) ) }
+      needs gfp;
 
-};
+      selected : { message ( 1, tostring(id) <> ": " <> tostring (gfp) ) }
 
-program p(m) := dilute(m) + report() sharing gfp;
+    };
 
-ecoli ( [ x := 0, y := 0 ], program p(1000) );
-</pre>
+    program p(m) := dilute(m) + report() sharing gfp;
 
-<p>Here, we have defined a new program, report, that sends a message
+    ecoli ( [ x := 0, y := 0 ], program p(1000) );
+
+
+Here, we have defined a new program, report, that sends a message
 to the gro window whenever the cell is selected by the mouse. By
 default, selected cells are outlined in red. In particular, the
-variable <tt>selected</tt> is true whenever the cell is selected. When
+variable `selected` is true whenever the cell is selected. When
 a selected cell divides, only the parent remains selected. The message
 function takes two arguments. The first is a position index (0, 1 or 2)
-for where to write the message. The second is a string. The <>
-operater stands for string concatenation. The variables <tt>id</tt>
-and <tt>gfp</tt> are numeric, so the <tt>tostring</tt> function is
+for where to write the message. The second is a string. The `<>`
+operator stands for string concatenation. The variables `id`
+and `gfp` are numeric, so the `tostring` function is
 used to convert them to strings.
 
-<p>In line 11, we compose the report program with the dilute program
-  to get a new program p(m). Note that we need to share the variable
-  gfp and the report() program has to declare that it needs gfp to be
-  initialized somewhere else. This is one way gro deals with
-  parallelism -- by using shared variables. </p>
+In line 11, we compose the report program with the dilute program
+to get a new program `p(m)`. Note that we need to share the variable
+`gfp` and the `report()` program has to declare that it needs `gfp` to be
+initialized somewhere else. This is one way gro deals with
+parallelism - by using shared variables. 
 
 Try selecting the first cell and then running the
 program. You should see the number of GFP molecules in the cell
@@ -256,168 +256,162 @@ printed in the window.
 
 ### Production, dilution and degradation
 
-Now let's add protein production and aim for 100 gfp molecules per
-  cell at steady state. The cells are dividing every 20 minutes. Since
-  the growth rate is 0.0345674 / min, producing protein at 100 times
-  that amount should do it, assuming that the GFP doesn't degrade too
-  fast (below we set it to 0.001). The gro code is as follows:
+Now let's add protein production and aim for 100 GFP molecules per
+cell at steady state. The cells are dividing every 20 minutes. Since
+the growth rate is 0.0345674 / min, producing protein at 100 times
+that amount should do it, assuming that the GFP doesn't degrade too
+fast (below we set it to 0.001). The gro code is as follows:
 
-<pre>
-program make_gfp ( k1, k2, m ) := {
 
-  // initialize gfp copy number
-  gfp := m;
+    program make_gfp ( k1, k2, m ) := {
 
-  // produce gfp
-  rate ( k1 ) : { gfp := gfp + 1 }
+        // initialize gfp copy number
+        gfp := m;
 
-  // degrade gfp
-  rate ( k2 * gfp ) : { gfp := gfp - 1 }
+        // produce gfp
+        rate ( k1 ) : { gfp := gfp + 1 }
 
-};
+        // degrade gfp
+        rate ( k2 * gfp ) : { gfp := gfp - 1 }
 
-// compute production rate needed for 100 copies of gfp per cell
-alpha := - log ( 0.5 ) / 20.0; // dilution rate
-k1 := 100 * alpha;             // production rate
+    };
 
-// make a new cell
-ecoli ( [ x := 0, y := 0 ], program make_gfp ( k1, 0.001, 0 ) );
-</pre>
+    // compute production rate needed for 100 copies of gfp per cell
+    alpha := - log ( 0.5 ) / 20.0; // dilution rate
+    k1 := 100 * alpha;             // production rate
 
-<p>The average volume of a cell in this simulation is about 2.36 fL so
-  that the concentration of gfp should approach [GFP]<sup>*</sup> =
-  42.4 proteins / fL. The plot below shows that this is indeed the
-  case, on average -- although there is quite a bit of noise.</p>
+    // make a new cell
+    ecoli ( [ x := 0, y := 0 ], program make_gfp ( k1, 0.001, 0 ) );
 
-<p>
+
+The average volume of a cell in this simulation is about 2.36 fL so
+that the concentration of gfp should approach [GFP]<sup>*</sup> =
+42.4 proteins / fL. The plot below shows that this is indeed the
+case, on average - although there is quite a bit of noise.
+
+
 By the way, to make the figure above, you can do something like
 the following. First, define an output function that writes data to standard
-output (i.e. the terminal) every <tt>delta</tt> seconds:
-</p>
+output (i.e. the terminal) every `delta` seconds:
 
-<pre>
-program output(delta) := {
 
-  needs gfp;
-  p := [ t := 0, s := 0 ];
 
-  true : {
-    p.t := p.t + dt,
-    p.s := p.s + dt
-  }
+    program output(delta) := {
 
-  p.s >= delta : {
-    print ( id, ", ", p.t, ", ", gfp / volume, "\n" ),
-    p.s := 0
-  }
-  
-};
+        needs gfp;
+        p := [ t := 0, s := 0 ];
 
-program p() := make_gfp ( k1, 0.001, 0 ) +  output(50) sharing gfp;
+        true : {
+            p.t := p.t + dt,
+            p.s := p.s + dt
+        }
 
-ecoli ( [ x := 0, y := 0 ], program p() );
-</pre>
+        p.s >= delta : {
+            print ( id, ", ", p.t, ", ", gfp / volume, "\n" ),
+            p.s := 0
+        }
+    };
 
-<p>
+    program p() := make_gfp ( k1, 0.001, 0 ) +  output(50) sharing gfp;
+
+    ecoli ( [ x := 0, y := 0 ], program p() );
+
+
 This program raises a interesting issue. To keep track of time, the
 program needs a couple of variables that it continuously increments
 and checks. The problem is that gro will chop numerical variables
 roughly in half when the cell divides. The solution is to put the time
-variables, s and t, in a record, as in line 4. Since gro doesn't chop
-records in half, s and t are safe and sound. When the cell divides,
+variables, `s` and `t`, in a record, as in line 4. Since gro doesn't chop
+records in half, `s` and `t` are safe and sound. When the cell divides,
 the record p and its contents are simply copied to the daughter cell. 
-</p>
 
-<p> To store the data that this program generates, you can copy it
+
+To store the data that this program generates, you can copy it
 from the sub-window at the bottom of the gro GUI and save it
-somewhere. Then you will have a <a
-href="http://en.wikipedia.org/wiki/Comma-separated_values">comma
-separated value</a> (csv) file with the data in it that you can deal
-with however you want. I loaded it up in <i>Mathematica</i> and wrote
+somewhere. Then you will have a [comma
+separated value (csv)](http://en.wikipedia.org/wiki/Comma-separated_values)
+file with the data in it that you can deal with however you want.
+I loaded it up in _Mathematica_ and wrote
 a bit of code to display it. To print directly to a file you can use
-<tt>fopen</tt> and <tt>fprint</tt>. To open a file and get a file
+`fopen` and `fprint`. To open a file and get a file
 pointer, do
 
-<pre>
-fp := fopen ( "path" );
-</pre>
+
+    fp := fopen ( "path" );
+
 
 near the top of your code, and outside of any gro programs. Then
 replace the print statement above with
 
-<pre>
-fprint ( fp, id, ", ", p.t, ", ", gfp / volume, "\n" )
-</pre>
 
-</p>
+    fprint ( fp, id, ", ", p.t, ", ", gfp / volume, "\n" )
+
+
 
 ## Dogma
 
-<p>Building on the previous example, we now introduce a bit more
-  reality into the gene expression model by adding messenger RNA. We
-  can then encode the central dogma of biology: That DNA makes RNA and
-  RNA makes protein.</p>
+Building on the previous example, we now introduce a bit more
+reality into the gene expression model by adding messenger RNA. We
+can then encode the central dogma of biology: That DNA makes RNA and
+RNA makes protein.
 
-<p>By the way, when you start gro without any arguments, it opens the
+By the way, when you start gro without any arguments, it opens the
 program "examples/gfp.gro" by default. This program is a model of the
 genetic construct synthetic biologists first build in their
 introductory classes. Here is the program.
 
-<pre>
-include gro
 
-set ( "dt", 0.01 );
+    include gro
 
-alpha_r := 69.4 / 2.35;         // mRNA / min / fL 
-beta_r := - log ( 0.5 ) / 3.69; // 1/min
-alpha_p := 3.0;                 // protein/min/fL/RNA
-beta_p := 0.01;                 // 1/min
+    set ( "dt", 0.01 );
 
-program gfp() := {
+    alpha_r := 69.4 / 2.35;         // mRNA / min / fL 
+    beta_r := - log ( 0.5 ) / 3.69; // 1/min
+    alpha_p := 3.0;                 // protein/min/fL/RNA
+    beta_p := 0.01;                 // 1/min
 
-  mRNA := 0;
-  gfp := 0; 
+    program gfp() := {
 
-  rate ( alpha_r * volume ) : { mRNA := mRNA + 1 };
-  rate ( beta_r * mRNA ) :    { mRNA := mRNA - 1 };
-  rate ( alpha_p * mRNA ) :   { gfp := gfp + 1 };
-  rate ( beta_p * gfp ) :     { gfp := gfp - 1 };
+        mRNA := 0;
+        gfp := 0; 
 
-};
+        rate ( alpha_r * volume ) : { mRNA := mRNA + 1 };
+        rate ( beta_r * mRNA ) :    { mRNA := mRNA - 1 };
+        rate ( alpha_p * mRNA ) :   { gfp := gfp + 1 };
+        rate ( beta_p * gfp ) :     { gfp := gfp - 1 };
 
-set ( "gfp_saturation_max", 1000 );
-set ( "gfp_saturation_min", 800 );
+    };
 
-ecoli ( [ x := 0, y := 0 ], program gfp() );
-</pre>
+    set ( "gfp_saturation_max", 1000 );
+    set ( "gfp_saturation_min", 800 );
 
-<p>Here is an explanation of the choices of rates. Note that this
-  model is not intended to be super accurate. I am sure you can do
-  better. But hopefully it is in the ballpark. More importantly, you
-  should be able to see that you can use gro to encode this process at
-  whatever level of detail you like. </p>
+    ecoli ( [ x := 0, y := 0 ], program gfp() );
 
-<p>
-<ul>
-<li class="doclistel"><b>mRNA Production:</b> RNA is transcribed in an <i>E. coli</i> at
-    about 85 nt / second<sup>1</sup>. The gfp gene with non-coding
-    parts, is about 800 nt long, so that's 69.4 mRNA / min. I assume
-    the numbers are for an average sized cell (2.35 fL), so we want
-    2.35 alpha_r = 69.4. 
-</li>
-<li class="doclistel"><b>mRNA Degradation:</b> The half life of an mRNA is reported to be
-    3.69 minutes in one paper<sup>2</sup> we found. Solving for the
-    rate gives beta_r.
-</li>
-<li class="doclistel"><b>Protein Production:</b> According to another paper<sup>2</sup> we found, it
+
+Here is an explanation of the choices of rates. Note that this
+model is not intended to be super accurate. I am sure you can do
+better. But hopefully it is in the ballpark. More importantly, you
+should be able to see that you can use gro to encode this process at
+whatever level of detail you like. 
+
+- **mRNA Production:** RNA is transcribed in an <i>E. coli</i> at
+  about 85 nt / second<sup>1</sup>. The gfp gene with non-coding
+  parts, is about 800 nt long, so that's 69.4 mRNA / min. I assume
+  the numbers are for an average sized cell (2.35 fL), so we want
+  2.35 alpha_r = 69.4. 
+
+- **mRNA Degradation:** The half life of an mRNA is reported to be
+  3.69 minutes in one paper<sup>2</sup> we found. Solving for the
+  rate gives beta_r.
+
+-**Protein Production:** According to another paper<sup>2</sup> we found, it
   takes about 80 seconds to translate lacZ, which is about four times
   as big as GFP. So, if it takes 20 seconds for GFP, that's 3 per
   minute per mRNA.
-<li class="doclistel"><b>Protein Degradation:</b> In our experience, GFP sticks around
+
+- **Protein Degradation:** In our experience, GFP sticks around
   for a <i>long</i> time. So we choose a small number for the
   degradation rate.
-</ul>
-</p>
 
 <p>Notice that in this simulation we set dt=0.01 and that the
 simulation runs more slowly. How do you decide where to put dt? In
